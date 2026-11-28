@@ -91,6 +91,14 @@ the 0.007 ETH spendable balance in one ordinary `withdraw()`
 (tx `0x8a1ff4e20f195fa24e562e3ab6b096c2c7b7dfcfd2bde0cd77ebb36df7b409b0`).
 Deposit → split completed within ~8 Base Sepolia blocks of the deposit.
 
+**Repeatability — second live run (2026-11-28, another 0.01 ETH deposit):**
+`deposit()` `0x61240d72824336fa136286b3d702876d8538674a94f57451d448a19aa9925bb2` (block 64680460) →
+`react()` `0xa3a1414a27c13857cbb52078b5f7dda6c574ccea8c61f53d5dfcb94ace44dd37` (Lasna block 9445905) →
+callback `executeSplit` `0x103b6b6455b42f83102345488c330453cd3a2dbf76084f01e791768775a90ff0` (block 64680467).
+Same verified result: savings +0.003 ETH exactly, `spendable` = 0.007 ETH,
+`pending` = 0; the remainder was withdrawn again
+(tx `0xc4c58969272e8e568366d8ca15f34ed88d2667a8d0e8908aea16c0d55952b0b4`).
+
 **Demo video:** the DoraHacks submission links a 64-second video that
 walks through this exact loop using the real deployment run's data —
 the actual addresses, transaction hashes, and verified end state above

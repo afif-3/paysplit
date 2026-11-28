@@ -105,6 +105,20 @@ ETH, `pending` = 0, both contracts' `debt()` = 0. The spendable remainder
 was then withdrawn by the user (tx
 `0x8a1ff4e20f195fa24e562e3ab6b096c2c7b7dfcfd2bde0cd77ebb36df7b409b0`).
 
+## Proof of repeatability (second live run, same day — another 0.01 ETH deposit, same 30% rule)
+
+| # | Hop | Chain | Tx hash |
+| --- | --- | --- | --- |
+| 1 | Origin event — `deposit()` → `Deposited` (block 64680460) | Base Sepolia | `0x61240d72824336fa136286b3d702876d8538674a94f57451d448a19aa9925bb2` |
+| 2 | Reaction — `react()` → `SplitRequested` (block 9445905) | Lasna | `0xa3a1414a27c13857cbb52078b5f7dda6c574ccea8c61f53d5dfcb94ace44dd37` |
+| 3 | Callback — proxy delivers `executeSplit` → `SplitExecuted` (block 64680467) | Base Sepolia | `0x103b6b6455b42f83102345488c330453cd3a2dbf76084f01e791768775a90ff0` |
+
+Verified results, identical to run 1: savings address +0.003 ETH exactly
+(0.023816652604015947 → 0.026816652604015947), `spendable` = 0.007 ETH,
+`pending` = 0. The spendable remainder was withdrawn again (tx
+`0xc4c58969272e8e568366d8ca15f34ed88d2667a8d0e8908aea16c0d55952b0b4`).
+The loop is not a one-off: it executes the same way on every deposit.
+
 Setup txs (for completeness): split rule `setSplit`
 `0x36aaf784048d604b0c5b5ae8e1b1476edc0141f617e56b175c9451f830ccbd45` ·
 vault funding `depositTo` via callback proxy
