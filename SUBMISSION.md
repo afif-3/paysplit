@@ -4,7 +4,8 @@
 **Track:** Set It and Forget It
 **Project name:** PaySplit
 **Repository:** https://github.com/afif-3/paysplit
-**Demo video:** see VIDEO.md (demo.mp4, rendered from the real deployment run)
+**Demo video:** https://www.youtube.com/watch?v=6vQkSe5pN3E (unlisted, 64s, rendered walkthrough of the real deployment runs)
+**BUIDL:** https://dorahacks.io/build/52270 (submitted 2026-11-28, Under Review)
 
 ## Tagline
 
