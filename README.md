@@ -91,6 +91,13 @@ the 0.007 ETH spendable balance in one ordinary `withdraw()`
 (tx `0x8a1ff4e20f195fa24e562e3ab6b096c2c7b7dfcfd2bde0cd77ebb36df7b409b0`).
 Deposit → split completed within ~8 Base Sepolia blocks of the deposit.
 
+**Demo video:** the DoraHacks submission links a 64-second video that
+walks through this exact loop using the real deployment run's data —
+the actual addresses, transaction hashes, and verified end state above
+(the run was executed via CLI, so the video is a rendered walkthrough of
+the real on-chain record rather than a screen capture; every figure in
+it can be checked against the explorers).
+
 Deployment transactions: vault
 `0xf755d252ea49fbe865593811fab655ce4e16a8c7ec9bb7e94b3e3ff2d417368d`,
 reactor `0x93b1c2fb6231b98a677f4b77ea454085ab76672704de695d14cdb24b329fbb62`.

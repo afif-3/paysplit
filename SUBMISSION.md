@@ -54,6 +54,33 @@ Engineering highlights:
   subscription wiring, and the exact callback payload (verified against a
   mock etched at the system contract address).
 
+## How PaySplit maps to the judging criteria
+
+- **Execution** — the full loop ran live on testnet, not in simulation:
+  one real 0.01 ETH deposit produced the origin event on Base Sepolia, a
+  `react()` transaction on Lasna, and the `executeSplit` callback back on
+  Base Sepolia (all three hashes in the proof table below). End state
+  verified on-chain: savings +0.003 ETH exactly, `debt()` = 0 on both
+  contracts.
+- **Integration** — the reactive contract is not bolted on; it *is* the
+  product. Remove it and nothing executes: the vault alone cannot split
+  anything. The reactor subscribes to the vault's `Deposited` event via
+  the system contract, authenticates callbacks the documented way
+  (network-injected sender slot + `onlyCallbackSender`), and both
+  contracts are billed through the documented `depositTo()` path.
+- **Usefulness** — the problem is ordinary and real: people intend to
+  save a fixed share of incoming money and don't, because saving is a
+  second manual step that gets skipped. PaySplit moves the split into
+  the deposit itself — the one moment the money actually moves — with a
+  rule the user sets once on-chain and can change or bypass
+  (`withdrawPending()`) at any time.
+- **Craft** — readable, dependency-light Solidity on the official
+  `reactive-lib-omni`; 14 Foundry tests including an exact-payload
+  assertion against a mock system contract; a README with an
+  architecture diagram and a five-step guide to reproducing the
+  deployment from scratch; a 64-second demo video that walks through
+  the real run's addresses, hashes, and verified results.
+
 ## Deployed contracts
 
 | Contract | Network | Address |
