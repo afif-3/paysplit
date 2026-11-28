@@ -1,0 +1,9 @@
+# Byte-compiled / cache / build output
+cache/
+out/
+
+# Broadcast logs (transaction hashes are recorded in SUBMISSION.md)
+broadcast/
+
+# Local environment
+.env
